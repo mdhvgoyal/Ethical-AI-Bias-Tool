@@ -10,6 +10,7 @@
         <input type="file" name="file">
         <input type="submit" value="Upload & Classify">
     </form>
+
     {% if predictions %}
         <h2>Top 5 Predictions:</h2>
         <ul>
@@ -18,5 +19,10 @@
             {% endfor %}
         </ul>
     {% endif %}
+
+    {% if lime_image %}
+        <h2>Model Explanation (LIME)</h2>
+        <img src="{{ url_for('static', filename='lime_explanation.png') }}" alt="LIME Explanation" width="400">
+    {% endif %}
 </body>
-</html>
+</html> 
